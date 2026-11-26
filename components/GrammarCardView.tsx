@@ -1,6 +1,8 @@
 "use client";
 
-import type { GrammarCard } from "@/content/days";
+import type { Example, GrammarCard } from "@/content/days";
+import { soundNote } from "@/lib/sound";
+import { SoundTip } from "./FlipCard";
 import { SpeakButton } from "./SpeakButton";
 import { Ru } from "./ui";
 
@@ -38,7 +40,7 @@ export function GrammarCardView({ card }: { card: GrammarCard }) {
                 <tr key={i}>
                   {r.map((c, j) => (
                     <td key={j}>
-                      <Mixed text={c} />
+                      <Mixed text={j === 0 && /^[a-z]/.test(c) ? c.charAt(0).toUpperCase() + c.slice(1) : c} />
                     </td>
                   ))}
                 </tr>
@@ -48,23 +50,16 @@ export function GrammarCardView({ card }: { card: GrammarCard }) {
         </div>
       )}
 
-      {card.examples && (
-        <div className="g-examples">
-          {card.examples.map((ex, i) => (
-            <div key={i} className="g-example">
-              <span style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
-                <span style={{ fontFamily: "var(--f-display)", fontSize: 22, fontWeight: 500 }}>
-                  <Ru text={ex.ru} />
-                </span>
-                <span className="muted" style={{ fontSize: 14 }}>
-                  <span className="mono">{ex.tr}</span> · {ex.en}
-                </span>
-              </span>
-              <SpeakButton text={ex.ru.replace(/^—\s*/, "")} light label="Play" />
-            </div>
-          ))}
+      {card.examples && <Examples list={card.examples} tips={card.soundTips} />}
+
+      {card.groups?.map((g) => (
+        <div key={g.title} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <span className="small-mono" style={{ color: "var(--blue)" }}>
+            {g.title}
+          </span>
+          <Examples list={g.examples} tips={card.soundTips} />
         </div>
-      )}
+      ))}
 
       {card.rule && (
         <div className="g-rule">
@@ -76,6 +71,27 @@ export function GrammarCardView({ card }: { card: GrammarCard }) {
           </span>
         </div>
       )}
+    </div>
+  );
+}
+
+function Examples({ list, tips }: { list: Example[]; tips?: boolean }) {
+  return (
+    <div className="g-examples">
+      {list.map((ex, i) => (
+        <div key={i} className="g-example">
+          <span style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
+            <span style={{ fontFamily: "var(--f-display)", fontSize: 22, fontWeight: 500 }}>
+              <Ru text={ex.ru} />
+            </span>
+            <span className="muted" style={{ fontSize: 14 }}>
+              <span className="mono">{ex.tr}</span> · {ex.en}
+            </span>
+            {tips && soundNote(ex.ru) && <SoundTip note={soundNote(ex.ru)!} light />}
+          </span>
+          <SpeakButton text={ex.ru.replace(/^—\s*/, "")} light label="Play" />
+        </div>
+      ))}
     </div>
   );
 }

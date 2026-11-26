@@ -53,6 +53,7 @@ export default function DayOverviewPage() {
       <div className="split">
         <DayPlan day={day} minutes={progress.minutes} onMinutes={(t) => update((p) => ({ ...p, minutes: t }))} done={Boolean(doneOn)}
           warmup={warmupStep(progress)}
+          results={day.check ? progress.weekChecks[day.week] : undefined}
         />
 
         <div className="side rise-3">

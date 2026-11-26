@@ -71,7 +71,7 @@ const verbs = [...d25.slice(0, 7), ...d26.slice(0, 5)];
 // ---- Verb forms -----------------------------------------------------------
 
 const PRONOUNS = ["я", "ты", "он / она́", "мы", "вы", "они́"] as const;
-const PRONOUN_EN: Record<string, string> = { я: "I", ты: "you", "он / она́": "he / she", мы: "we", вы: "you (polite, plural)", "они́": "they" };
+const PRONOUN_EN: Record<string, string> = { я: "I", ты: "you", "он / она́": "he / she", мы: "we", вы: "you (formal, plural)", "они́": "they" };
 
 /** Six present-tense forms, in the order я, ты, он/она́, мы, вы, они́. */
 type Forms = [string, string, string, string, string, string];

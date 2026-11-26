@@ -48,7 +48,7 @@ export const WEEK4_WORDS: Word[] = [
   W("нали́чные", "na-LEECH-ny-ye", "cash"),
   W("ка́сса", "KAS-sa", "checkout, till"),
   W("чек", "chek", "receipt"),
-  W("сда́ча", "SDA-cha", "change (money back)"),
+  W("сда́ча", "ZDA-cha", "change (money back)"),
   W("кио́ск", "ki-OSK", "kiosk"),
   W("газе́та", "ga-ZYE-ta", "newspaper"),
   W("вода́", "va-DA", "water"),

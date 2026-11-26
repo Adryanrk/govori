@@ -60,6 +60,7 @@ export default function TodayPage() {
           onMinutes={(t) => update((p) => ({ ...p, minutes: t }))}
           done={Boolean(progress.completedDays[day.n])}
           warmup={warmupStep(progress)}
+          results={day.check ? progress.weekChecks[day.week] : undefined}
         />
 
         {/* SIDE */}

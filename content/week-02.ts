@@ -6,7 +6,7 @@ import type { CustomQuestion, Day, Week, Word } from "./types";
 export const WEEK2_WORDS: Word[] = [
   // Day 7
   W("меня́ зову́т", "mi-NYA za-VOOT", "my name is"),
-  W("как вас зову́т?", "kak vas za-VOOT", "what is your name? (polite)"),
+  W("как вас зову́т?", "kak vas za-VOOT", "what is your name? (formal)"),
   W("как тебя́ зову́т?", "kak ti-BYA za-VOOT", "what is your name? (friendly)"),
   W("о́чень прия́тно", "O-chen' pri-YAT-na", "nice to meet you"),
   W("кто", "kto", "who"),
@@ -19,7 +19,7 @@ export const WEEK2_WORDS: Word[] = [
   W("она́", "a-NA", "she"),
   W("оно́", "a-NO", "it"),
   W("мы", "my", "we"),
-  W("вы", "vy", "you (polite, or several people)"),
+  W("вы", "vy", "you (formal, or several people)"),
   W("они́", "a-NEE", "they"),
   W("стол", "stol", "table"),
   W("ко́мната", "KOM-na-ta", "room"),
@@ -38,7 +38,7 @@ export const WEEK2_WORDS: Word[] = [
   W("соба́ка", "sa-BA-ka", "dog"),
   // Day 10
   W("отку́да?", "at-KOO-da", "where from?"),
-  W("я из Шве́ции", "ya iz SHVE-tsy-i", "I'm from Sweden"),
+  W("я из Шве́ции", "ya is SHVYE-tsy-i", "I'm from Sweden"),
   W("Шве́ция", "SHVE-tsy-ya", "Sweden"),
   W("Росси́я", "ra-SEE-ya", "Russia"),
   W("швед", "shvyet", "Swede (a man)"),
@@ -57,7 +57,7 @@ export const WEEK2_WORDS: Word[] = [
   W("я зна́ю", "ya ZNA-yu", "I know"),
   W("я не зна́ю", "ya ni ZNA-yu", "I don't know"),
   W("коне́чно", "ka-NYESH-na", "of course"),
-  W("мо́жно?", "MOZH-na", "may I? is it OK?"),
+  W("мо́жно?", "MOZH-na", "may I? Is it okay?"),
 ];
 
 const w = (...ru: string[]) => ru.map((s) => `w-${s}`);
@@ -163,7 +163,7 @@ export const WEEK2_DAYS: Day[] = [
           examples: [
             { ru: "Я Адриа́н.", tr: "ya a-dri-AN", en: "I'm Adrian." },
             { ru: "Меня́ зову́т А́нна.", tr: "mi-NYA za-VOOT AN-na", en: "My name is Anna." },
-            { ru: "Как вас зову́т?", tr: "kak vas za-VOOT", en: "What is your name? (polite)" },
+            { ru: "Как вас зову́т?", tr: "kak vas za-VOOT", en: "What is your name? (formal)" },
           ],
           rule: "Я + your name = I am. No extra word needed.",
         } },
@@ -233,7 +233,7 @@ export const WEEK2_DAYS: Day[] = [
               ["ты", "you (one friend)"],
               ["он · она́ · оно́", "he · she · it"],
               ["мы", "we"],
-              ["вы", "you (polite, or several people)"],
+              ["вы", "you (formal, or several people)"],
               ["они́", "they"],
             ],
           },

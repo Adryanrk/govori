@@ -1,4 +1,4 @@
-import { getItems, type CustomQuestion, type Item } from "@/content/days";
+import { getItem, getItems, type CustomQuestion, type Item } from "@/content/days";
 
 export type Question = {
   id: string;
@@ -16,6 +16,8 @@ export type Question = {
   note: string;
   /** Listening: the prompt is hidden and played instead. */
   audioOnly?: boolean;
+  /** For grammar questions on a single word: what that word means, shown after answering. */
+  meaning?: string;
 };
 
 export function shuffle<T>(arr: T[]): T[] {
@@ -107,6 +109,22 @@ export function buildListen(itemIds: string[], count: number): Question[] {
 }
 
 /** Hand-written questions, shuffled, options shuffled too. */
+/** Common nouns used in grammar drills before (or without) being taught as words. */
+const NOUNS: Record<string, string> = {
+  дом: "house", день: "day", ключ: "key", книга: "book", комната: "room", море: "sea", окно: "window",
+  письмо: "letter", ручка: "pen", рыба: "fish", стол: "table", утро: "morning", чай: "tea", школа: "school",
+  папа: "dad", мама: "mom", студент: "student",
+};
+
+/** "ко́мната" → "Room": the meaning of a one-word prompt, if we know it. */
+export function meaningOf(prompt: string): string | undefined {
+  const word = prompt.replace(/^_+\s*/, "").replace(/\u0301/g, "").trim().toLowerCase();
+  if (!word || /\s/.test(word) || !/[а-яё]/.test(word)) return undefined;
+  const item = getItem(`w-${word}`);
+  const en = item?.kind === "word" ? item.en : NOUNS[word];
+  return en ? en.charAt(0).toUpperCase() + en.slice(1) : undefined;
+}
+
 export function buildCustom(questions: CustomQuestion[], count?: number): Question[] {
   const chosen = count ? pick(questions, count) : shuffle(questions);
   return chosen.map((q, i) => ({
@@ -117,6 +135,7 @@ export function buildCustom(questions: CustomQuestion[], count?: number): Questi
     answer: q.answer,
     say: q.say ?? q.answer,
     note: q.note,
+    meaning: meaningOf(q.prompt),
   }));
 }
 

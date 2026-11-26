@@ -1575,3 +1575,70 @@ a.day-tile:hover {
 .face .row-between {
   flex-wrap: wrap;
 }
+
+/* ───────────── Fit-to-card Russian text ─────────────
+   One rule everywhere a Russian word is shown big: the font size follows the
+   card's width and the length of the longest word (--n), capped at --fit-max.
+   Unbounded is a wide face; 0.82em per letter is a safe upper bound (Ж, Ш, Щ, Ы). */
+.fit-box {
+  container-type: inline-size;
+}
+.fit-box .fit {
+  display: block;
+  max-width: 100%;
+  font-size: min(var(--fit-max, 96px), calc(100cqi / (var(--n, 8) * 0.82)));
+  overflow-wrap: anywhere;
+  text-align: inherit;
+}
+.quiz-prompt .fit {
+  align-self: stretch;
+}
+.face .fit {
+  line-height: 1.15;
+}
+
+/* Sound tips: a calm one-liner under a word whose sound differs from its spelling. */
+.sound-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--night-text);
+  text-align: left;
+}
+.sound-tip .small-mono {
+  font-size: 10.5px;
+  color: var(--night-muted);
+}
+.sound-tip.light {
+  background: var(--blue-soft);
+  color: var(--ink-2);
+  margin-top: 6px;
+}
+.sound-tip.light .small-mono {
+  color: var(--blue);
+}
+
+/* Week check: how each part went last time. */
+.part-score {
+  flex: 0 0 auto;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue);
+}
+.part-score.bad {
+  color: var(--red-text);
+}
+.plan-link.failed {
+  background: var(--red-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red-text) 35%, transparent);
+}
+.plan-link.failed .num {
+  background: #fff;
+  color: var(--red-text);
+}

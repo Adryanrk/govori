@@ -22,7 +22,7 @@ export const WEEK3_WORDS: Word[] = [
   W("твой", "tvoy", "your (he-word, friendly)"),
   W("твоя́", "tva-YA", "your (she-word, friendly)"),
   W("наш", "nash", "our"),
-  W("ваш", "vash", "your (polite or plural)"),
+  W("ваш", "vash", "your (formal or plural)"),
   W("муж", "moosh", "husband"),
   W("жена́", "zhe-NA", "wife"),
   // Day 15
@@ -192,7 +192,7 @@ export const WEEK3_DAYS: Day[] = [
               ["my", "мой", "моя́", "моё", "мои́"],
               ["your (friend)", "твой", "твоя́", "твоё", "твои́"],
               ["our", "наш", "на́ша", "на́ше", "на́ши"],
-              ["your (polite)", "ваш", "ва́ша", "ва́ше", "ва́ши"],
+              ["your (formal)", "ваш", "ва́ша", "ва́ше", "ва́ши"],
             ],
           },
           rule: "Look at the thing: он = мой, она́ = моя́, оно́ = моё, plural = мои́.",

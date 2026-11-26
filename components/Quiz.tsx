@@ -70,20 +70,20 @@ export function Quiz({
           ? `Question ${index + 1} of ${questions.length}${queue.length > questions.length ? ` · ${queue.length - questions.length} to retry` : ""}`
           : `Retry ${index - questions.length + 1} of ${queue.length - questions.length}`}
       </div>
-      <div key={index} className="quiz-prompt night step-enter">
+      <div key={index} className="quiz-prompt night step-enter fit-box">
         {q.audioOnly ? (
           <>
             <button type="button" className="listen-btn" onClick={() => speak(q.say)} aria-label="Play again">
               <Icon name="sound" size={34} />
             </button>
-            {answered && <Ru text={q.prompt} className="big" />}
+            {answered && <Ru text={q.prompt} className="big" fit={72} />}
           </>
         ) : longPrompt && !HAS_RU.test(q.prompt) ? (
           <span className="display" style={{ fontSize: "clamp(22px, 3vw, 30px)", lineHeight: 1.25, maxWidth: 520 }}>
             {q.prompt}
           </span>
         ) : (
-          <Ru text={q.prompt} className={longPrompt ? "mid" : "big"} />
+          <Ru text={q.prompt} className={longPrompt ? "mid" : "big"} fit={/\s/.test(q.prompt.trim()) ? 52 : 96} />
         )}
         <span style={{ color: "var(--night-text)", fontSize: 15 }}>{q.ask}</span>
       </div>
@@ -107,6 +107,11 @@ export function Quiz({
           <span>
             <b>{right ? "Right. " : "Not quite. It comes back at the end. "}</b>
             <Ru text={q.note} />
+            {q.meaning && (
+              <span style={{ display: "block", marginTop: 4 }} className="muted">
+                <Ru text={q.prompt.replace(/^_+\s*/, "")} /> = {q.meaning}
+              </span>
+            )}
           </span>
         </div>
       )}

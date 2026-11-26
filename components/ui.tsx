@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export function Logo({ href = "/" }: { href?: string }) {
   return (
@@ -9,11 +9,19 @@ export function Logo({ href = "/" }: { href?: string }) {
   );
 }
 
+/** Length of the longest word, ignoring stress marks: what has to fit on one line. */
+export function longestWord(text: string): number {
+  return Math.max(1, ...text.replace(/\u0301/g, "").split(/\s+/).map((w) => [...w].length));
+}
+
 /**
  * Russian text with the stressed vowel highlighted.
  * "вода́" → вод + <span>а́</span>
+ *
+ * fit: scale the text to the width of the nearest .fit-box, never larger than
+ * `fit` px. Long words shrink, phrases wrap between words, nothing overflows.
  */
-export function Ru({ text, className }: { text: string; className?: string }) {
+export function Ru({ text, className, fit }: { text: string; className?: string; fit?: number }) {
   const parts: ReactNode[] = [];
   const chars = [...text];
   for (let i = 0; i < chars.length; i++) {
@@ -29,8 +37,9 @@ export function Ru({ text, className }: { text: string; className?: string }) {
       parts.push(chars[i]);
     }
   }
+  const style = fit ? ({ "--n": longestWord(text), "--fit-max": `${fit}px` } as CSSProperties) : undefined;
   return (
-    <span lang="ru" className={className}>
+    <span lang="ru" className={fit ? `fit ${className ?? ""}`.trim() : className} style={style}>
       {parts}
     </span>
   );

@@ -38,13 +38,19 @@ export type CustomQuestion = {
   say?: string;
 };
 
+export type Example = { ru: string; tr: string; en: string };
+
 export type GrammarCard = {
   /** Short paragraphs. Russian inside them may carry stress marks. */
   body: string[];
   table?: { head: string[]; rows: string[][] };
-  examples?: { ru: string; tr: string; en: string }[];
+  examples?: Example[];
+  /** Examples in labelled groups, e.g. the same dialogue formal and informal. */
+  groups?: { title: string; examples: Example[] }[];
   /** One-line takeaway shown highlighted at the end. */
   rule?: string;
+  /** Show “why it sounds like that” notes under the examples (pronunciation cards). */
+  soundTips?: boolean;
 };
 
 export type StepType = "cards" | "quiz" | "practice" | "grammar" | "listen" | "type";

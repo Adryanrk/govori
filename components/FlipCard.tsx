@@ -1,11 +1,12 @@
 "use client";
 
 import type { Item } from "@/content/days";
+import { soundNote } from "@/lib/sound";
 import { speak } from "@/lib/speak";
 import { SpeakButton } from "./SpeakButton";
 import { Icon, Ru } from "./ui";
 
-/** Three consistent text sizes by length, so long words and phrases always fit the card. */
+/** Text-size class for small inline Russian (the letter example). Big words use <Ru fit>. */
 export function sizeFor(text: string): string {
   const plain = text.replace(/\u0301/g, "");
   if (/\s/.test(plain.trim())) return "huge-word is-phrase";
@@ -39,7 +40,7 @@ export function FlipCard({ item, open, onToggle }: { item: Item; open: boolean; 
     >
       <span className="flip-inner">
         {/* FRONT */}
-        <span className="face front">
+        <span className="face front fit-box">
           <span className="small-mono muted">
             {item.kind === "letter"
               ? item.looksLike
@@ -55,7 +56,7 @@ export function FlipCard({ item, open, onToggle }: { item: Item; open: boolean; 
               <span style={{ fontSize: "0.5em", color: "var(--muted)", marginLeft: 12 }}>{item.lower}</span>
             </span>
           ) : (
-            <Ru text={item.ru} className={sizeFor(item.ru)} />
+            <Ru text={item.ru} className="huge-word" fit={/\s/.test(item.ru.trim()) ? 30 : 44} />
           )}
           <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600, color: "var(--blue)" }}>
             Tap to reveal <Icon name="review" size={16} />
@@ -63,7 +64,7 @@ export function FlipCard({ item, open, onToggle }: { item: Item; open: boolean; 
         </span>
 
         {/* BACK */}
-        <span className="face back night">
+        <span className="face back night fit-box">
           {item.kind === "letter" ? (
             <>
               <span className="row-between" style={{ alignItems: "center" }}>
@@ -102,17 +103,28 @@ export function FlipCard({ item, open, onToggle }: { item: Item; open: boolean; 
                 </span>
                 <SpeakButton text={item.ru} />
               </span>
-              <Ru text={item.ru} className={sizeFor(item.ru)} />
+              <Ru text={item.ru} className="huge-word" fit={/\s/.test(item.ru.trim()) ? 30 : 44} />
               <span className="row-between" style={{ paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.14)" }}>
                 <span className="mono" style={{ fontSize: 16, color: "var(--night-text)" }}>
                   {item.tr}
                 </span>
                 <span style={{ fontSize: 18, fontWeight: 600 }}>{item.en}</span>
               </span>
+              {soundNote(item.ru) && <SoundTip note={soundNote(item.ru)!} />}
             </>
           )}
         </span>
       </span>
     </button>
+  );
+}
+
+/** "Why does it sound like that?" — one line explaining a sound rule. */
+export function SoundTip({ note, light = false }: { note: string; light?: boolean }) {
+  return (
+    <span className={`sound-tip${light ? " light" : ""}`}>
+      <span className="small-mono">Why it sounds like that</span>
+      <Ru text={note} />
+    </span>
   );
 }

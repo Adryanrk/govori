@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { stepsFor, type Day, type Step, type Tier } from "@/content/days";
+import { PASS_MARK, type CheckResult } from "@/lib/progress";
 import { Icon, Ru } from "./ui";
 
 const TIMES: Tier[] = [10, 20, 45];
@@ -16,6 +17,7 @@ export function DayPlan({
   onMinutes,
   done,
   warmup = null,
+  results,
 }: {
   day: Day;
   minutes: Tier;
@@ -23,9 +25,15 @@ export function DayPlan({
   done: boolean;
   /** Review step that runs first when earlier items are due. */
   warmup?: Step | null;
+  /** Week checks: the last result, so each part shows how it went. */
+  results?: CheckResult;
 }) {
   const plan = [...(warmup && !day.check ? [warmup] : []), ...stepsFor(day, minutes)];
   const total = plan.reduce((s, x) => s + x.minutes, 0);
+  const resultOf = (step: Step) => {
+    const pt = day.check && step.part ? results?.parts.find((p) => p.name === step.part) : undefined;
+    return pt ? { ...pt, ok: pt.total > 0 && pt.correct / pt.total >= PASS_MARK } : undefined;
+  };
 
   return (
     <section className="card wide rise-2" style={{ overflow: "hidden" }}>
@@ -70,7 +78,7 @@ export function DayPlan({
             <li key={step.id} style={{ animationDelay: `${i * 40}ms`, padding: 0 }}>
               <Link
                 href={step.id === "warmup" ? "/review" : `/day/${day.n}/play?step=${step.id}`}
-                className="plan-link"
+                className={`plan-link${resultOf(step) && !resultOf(step)!.ok ? " failed" : ""}`}
                 aria-label={`Practise only: ${step.title}`}
               >
                 <span className="num" style={step.id === "warmup" ? { background: "var(--red-soft)", color: "var(--red-text)" } : undefined}>
@@ -82,9 +90,15 @@ export function DayPlan({
                     <Ru text={step.detail} />
                   </span>
                 </span>
-                <span className="mono muted" style={{ fontSize: 13, flex: "0 0 auto" }}>
-                  {step.minutes} min
-                </span>
+                {resultOf(step) ? (
+                  <span className={`part-score${resultOf(step)!.ok ? "" : " bad"}`}>
+                    {resultOf(step)!.correct}/{resultOf(step)!.total} {resultOf(step)!.ok ? "✓" : "· Try again"}
+                  </span>
+                ) : (
+                  <span className="mono muted" style={{ fontSize: 13, flex: "0 0 auto" }}>
+                    {step.minutes} min
+                  </span>
+                )}
                 <span className="plan-go" aria-hidden="true">
                   <Icon name="arrow" size={16} />
                 </span>
