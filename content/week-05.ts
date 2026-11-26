@@ -113,15 +113,15 @@ function formQuestions(infs: string[], picks: number[]): CustomQuestion[] {
   });
 }
 
-const FORMS_1 = formQuestions(
+export const FORMS_1 = formQuestions(
   ["рабо́тать", "де́лать", "знать", "понима́ть", "чита́ть", "слу́шать", "ду́мать", "рабо́тать", "чита́ть", "знать"],
   [0, 1, 2, 3, 4, 5, 3, 5, 1, 0]
 );
-const FORMS_2 = formQuestions(
+export const FORMS_2 = formQuestions(
   ["говори́ть", "учи́ть", "смотре́ть", "люби́ть", "писа́ть", "говори́ть", "люби́ть", "смотре́ть", "писа́ть", "учи́ть"],
   [0, 2, 1, 0, 0, 5, 1, 3, 2, 4]
 );
-const FORMS_ALL = [...FORMS_1, ...FORMS_2];
+export const FORMS_ALL = [...FORMS_1, ...FORMS_2];
 
 const conjTable = (infs: string[]) => ({
   head: ["", ...infs],
@@ -130,7 +130,7 @@ const conjTable = (infs: string[]) => ({
 
 // ---- Situations -----------------------------------------------------------
 
-const JOBS: CustomQuestion[] = [
+export const JOBS: CustomQuestion[] = [
   { prompt: "Someone asks: Кем вы рабо́таете? You are an engineer.", ask: "What do you answer?", options: ["Я инжене́р.", "Я рабо́таю инжене́р.", "Я инжене́ра.", "Инжене́р рабо́та."],
     answer: "Я инжене́р.", note: "No “am”, no “a”: just Я инжене́р." },
   { prompt: "Your sister is a teacher.", ask: "How do you say it?", options: ["Моя́ сестра́ учи́тельница.", "Моя́ сестра́ учи́тель.", "Мой сестра́ учи́тельница.", "Моя́ сестра́ рабо́та."],
@@ -145,7 +145,7 @@ const JOBS: CustomQuestion[] = [
     answer: "продаве́ц", note: "продаве́ц = shop assistant." },
 ];
 
-const LANGUAGES: CustomQuestion[] = [
+export const LANGUAGES: CustomQuestion[] = [
   { prompt: "“I speak Russian a little.”", ask: "Pick the Russian.", options: ["Я немно́го говорю́ по-ру́сски.", "Я немно́го говорю́ ру́сский.", "Я немно́го говори́т по-ру́сски.", "Я немно́го говоря́т по-ру́сски."],
     answer: "Я немно́го говорю́ по-ру́сски.", note: "After говори́ть: по-ру́сски, not ру́сский." },
   { prompt: "Someone asks: Вы говори́те по-англи́йски?", ask: "You do. What do you answer?", options: ["Да, говорю́.", "Да, говори́т.", "Да, говоря́т.", "Да, говори́м."],
@@ -160,7 +160,7 @@ const LANGUAGES: CustomQuestion[] = [
     answer: "Я не понима́ю.", note: "не goes right before the verb." },
 ];
 
-const ABOUT_ME: CustomQuestion[] = [
+export const ABOUT_ME: CustomQuestion[] = [
   { prompt: "“I often read.”", ask: "Pick the Russian.", options: ["Я ча́сто чита́ю.", "Я чита́ю ча́сто ча́сто.", "Ча́сто я чита́ет.", "Я ча́сто чита́ет."],
     answer: "Я ча́сто чита́ю.", note: "How-often words usually go before the verb." },
   { prompt: "“She always works.”", ask: "Pick the Russian.", options: ["Она́ всегда́ рабо́тает.", "Она́ всегда́ рабо́таю.", "Она́ всегда́ рабо́тают.", "Она́ иногда́ рабо́тает."],

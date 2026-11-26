@@ -4,6 +4,8 @@
 // Stress is written with a combining acute accent (U+0301) after the stressed
 // vowel, e.g. "вода́". One-syllable words carry no mark.
 
+import { A1_WORDLIST } from "./a1-wordlist";
+import { W } from "./build";
 import { LETTERS } from "./letters";
 import type { Day, Item, Letter, Step, Tier, Week, Word } from "./types";
 import { WEEK1, WEEK1_DAYS, WEEK1_WORDS } from "./week-01";
@@ -30,7 +32,20 @@ export const WEEKS: Week[] = [
   { n: 8, title: "Food and café", subtitle: "Ordering, I want, and your first accusative.", days: [] },
 ];
 
-const ITEMS = new Map<string, Item>([...LETTERS, ...WORDS].map((i) => [i.id, i]));
+/**
+ * A1 words from later weeks that no lesson teaches yet. The vocabulary section
+ * lets you practise them now; their ids match what the lessons will use, so
+ * progress carries over. Transliteration is added when the week is written.
+ */
+const TAUGHT = new Set(WORDS.map((w) => w.id));
+export const UPCOMING_WORDS: Word[] = A1_WORDLIST.flatMap((wk) =>
+  wk.words.map((pair) => {
+    const [ru, en] = pair.split("|");
+    return W(ru, "", en);
+  })
+).filter((w) => !TAUGHT.has(w.id));
+
+const ITEMS = new Map<string, Item>([...LETTERS, ...WORDS, ...UPCOMING_WORDS].map((i) => [i.id, i]));
 
 export function getItem(id: string): Item | undefined {
   return ITEMS.get(id);

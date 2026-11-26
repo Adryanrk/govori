@@ -78,7 +78,7 @@ const G = (prompt: string, answer: "он" | "она́" | "оно́", note: strin
   note,
 });
 
-const GENDER: CustomQuestion[] = [
+export const GENDER: CustomQuestion[] = [
   G("дом", "он", "Ends in a consonant, so он."),
   G("шко́ла", "она́", "Ends in -а, so она́."),
   G("окно́", "оно́", "Ends in -о, so оно́."),
@@ -102,7 +102,7 @@ const K = (prompt: string, answer: "кто" | "что", note: string): CustomQue
   note,
 });
 
-const WHO_WHAT: CustomQuestion[] = [
+export const WHO_WHAT: CustomQuestion[] = [
   K("соба́ка", "кто", "Animals are кто too."),
   K("кни́га", "что", "A thing, so что."),
   K("врач", "кто", "A person, so кто."),
@@ -115,7 +115,7 @@ const WHO_WHAT: CustomQuestion[] = [
   K("стол", "что", "A thing, so что."),
 ];
 
-const SAVE: CustomQuestion[] = [
+export const SAVE: CustomQuestion[] = [
   { prompt: "Your teacher speaks too fast.", ask: "What do you say?", options: ["Ме́дленнее, пожа́луйста!", "Коне́чно!", "Я зна́ю.", "Мо́жно?"],
     answer: "Ме́дленнее, пожа́луйста!", note: "Slower, please!" },
   { prompt: "You don't know the Russian word for “pen”.", ask: "What do you ask?", options: ["Как по-ру́сски “pen”?", "Где ру́чка?", "Кто э́то?", "Отку́да вы?"],
@@ -130,7 +130,7 @@ const SAVE: CustomQuestion[] = [
     answer: "Что э́то зна́чит?", note: "What does that mean?" },
 ];
 
-const MEET: CustomQuestion[] = [
+export const MEET: CustomQuestion[] = [
   { prompt: "Someone asks: Как вас зову́т?", ask: "What do you answer?", options: ["Меня́ зову́т Адриа́н.", "О́чень прия́тно.", "Я не зна́ю.", "Отку́да вы?"],
     answer: "Меня́ зову́т Адриа́н.", note: "My name is Adrian." },
   { prompt: "Someone has just told you their name.", ask: "What do you say?", options: ["О́чень прия́тно!", "Ещё раз!", "Где?", "Мо́жно?"],
@@ -174,7 +174,7 @@ export const WEEK2_DAYS: Day[] = [
       { id: "dialogue", title: "A first meeting", detail: "Two short dialogues", minutes: 3, tier: 20, type: "grammar", items: [],
         intro: "Play each line and read along.",
         grammar: {
-          body: ["Polite, with a stranger, and then friendly, with someone your age:"],
+          body: ["Formal, with a stranger, and then informal, with someone your age:"],
           examples: [
             { ru: "— Здра́вствуйте! Меня́ зову́т А́нна. А как вас зову́т?", tr: "ZDRA-stvuy-tye! mi-NYA za-VOOT AN-na. a kak vas za-VOOT?", en: "Hello! My name is Anna. And what's your name?" },
             { ru: "— Меня́ зову́т Адриа́н.", tr: "mi-NYA za-VOOT a-dri-AN", en: "My name is Adrian." },
@@ -321,7 +321,7 @@ export const WEEK2_DAYS: Day[] = [
           body: ["Notice how вот он and вот она́ follow the gender of the thing."],
           examples: [
             { ru: "— Отку́да вы?", tr: "at-KOO-da vy", en: "Where are you from?" },
-            { ru: "— Я из Шве́ции. Я швед. А вы?", tr: "ya iz SHVE-tsy-i. ya shvyet. a vy?", en: "I'm from Sweden. I'm a Swede. And you?" },
+            { ru: "— Я из Шве́ции. Я швед. А вы?", tr: "ya is SHVYE-tsy-i. ya shvyet. a vy?", en: "I'm from Sweden. I'm a Swede. And you?" },
             { ru: "— Я из Росси́и. Я ру́сская.", tr: "ya iz ra-SEE-i. ya ROO-ska-ya", en: "I'm from Russia. I'm Russian." },
             { ru: "— Где ключ? — Вот он!", tr: "gdye klyuch? vot on!", en: "Where's the key? Here it is!" },
             { ru: "— Где су́мка? — Вот она́!", tr: "gdye SOOM-ka? vot a-NA!", en: "Where's the bag? Here it is!" },

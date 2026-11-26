@@ -73,6 +73,11 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     if (!weekChecks[n] || v.date > weekChecks[n].date) weekChecks[n] = v;
   }
 
+  const grammar: Progress["grammar"] = { ...(a.grammar ?? {}) };
+  for (const [k, v] of Object.entries(b.grammar ?? {})) {
+    if (!grammar[k] || v.date > grammar[k].date) grammar[k] = v;
+  }
+
   const newer = b.updatedAt > a.updatedAt ? b : a;
   return {
     completedDays,
@@ -81,6 +86,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     accountPromptDismissed: a.accountPromptDismissed || b.accountPromptDismissed,
     itemStats,
     weekChecks,
+    grammar,
     updatedAt: Math.max(a.updatedAt, b.updatedAt),
   };
 }

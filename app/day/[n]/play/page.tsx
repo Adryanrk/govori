@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { FlipCard } from "@/components/FlipCard";
 import { GrammarCardView } from "@/components/GrammarCardView";
+import { STEP_TOPICS } from "@/content/grammar";
 import { Quiz } from "@/components/Quiz";
 import { TypeQuiz } from "@/components/TypeQuiz";
 import { Icon, Ru } from "@/components/ui";
@@ -105,7 +106,7 @@ export default function PlayPage() {
         </div>
       </header>
 
-      <StepView key={`${n}-${step.id}`} step={step} onDone={finishStep} doneLabel={doneLabel} onAnswer={recordAnswer} isCheck={Boolean(day.check)} />
+      <StepView key={`${n}-${step.id}`} day={n} step={step} onDone={finishStep} doneLabel={doneLabel} onAnswer={recordAnswer} isCheck={Boolean(day.check)} />
 
       {index > 0 && !day.check && (
         <div style={{ maxWidth: 1120, width: "100%", margin: "0 auto", padding: "0 24px 24px" }}>
@@ -128,18 +129,21 @@ const LABEL: Record<Step["type"], string> = {
 };
 
 function StepView({
+  day,
   step,
   onDone,
   doneLabel,
   onAnswer,
   isCheck,
 }: {
+  day: number;
   step: Step;
   onDone: (score?: Score) => void;
   doneLabel: string;
   onAnswer: Answer;
   isCheck: boolean;
 }) {
+  const topic = STEP_TOPICS[`${day}:${step.id}`];
   return (
     <main className="lesson-body step-enter">
       <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 720 }}>
@@ -160,6 +164,11 @@ function StepView({
       {step.type === "grammar" && step.grammar && (
         <>
           <GrammarCardView card={step.grammar} />
+          {topic && (
+            <a href={`/grammar/${topic}`} target="_blank" rel="noopener" className="deeper">
+              Go deeper: the full explanation and practice in Grammar ↗
+            </a>
+          )}
           <BottomBar>
             <span className="muted" style={{ fontSize: 15 }}>
               Read it through, play the examples, then carry on.

@@ -77,7 +77,7 @@ const P = (noun: string, answer: string, note: string, options = MY): CustomQues
   note,
 });
 
-const POSSESSIVE: CustomQuestion[] = [
+export const POSSESSIVE: CustomQuestion[] = [
   P("брат", "мой", "брат is он, so мой брат."),
   P("сестра́", "моя́", "сестра́ is она́, so моя́ сестра́."),
   P("окно́", "моё", "окно́ is оно́, so моё окно́."),
@@ -101,7 +101,7 @@ const PL = (sg: string, answer: string, wrong: string, note: string): CustomQues
   note,
 });
 
-const PLURAL: CustomQuestion[] = [
+export const PLURAL: CustomQuestion[] = [
   PL("стол", "столы́", "столи́", "Add -ы. The stress moves to the end: столы́."),
   PL("кни́га", "кни́ги", "кни́гы", "After г, к, х, ж, ш, ч, щ you write и, never ы."),
   PL("ко́мната", "ко́мнаты", "ко́мнати", "-а becomes -ы."),
@@ -116,7 +116,7 @@ const PLURAL: CustomQuestion[] = [
   PL("сестра́", "сёстры", "сестри́", "Irregular stress: сёстры. Note the ё."),
 ];
 
-const FAMILY_TALK: CustomQuestion[] = [
+export const FAMILY_TALK: CustomQuestion[] = [
   { prompt: "Someone asks: У тебя́ есть брат?", ask: "You have one. What do you answer?", options: ["Да, есть.", "Да, моя́.", "Нет, есть.", "Я брат."],
     answer: "Да, есть.", note: "Yes, I do. Russians answer with есть." },
   { prompt: "You show a photo of your sister.", ask: "What do you say?", options: ["Э́то моя́ сестра́.", "Э́то мой сестра́.", "Э́то моё сестра́.", "Э́то мои́ сестра́."],

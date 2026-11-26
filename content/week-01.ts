@@ -73,7 +73,7 @@ const d4Words = ids("w", "молоко город хлеб друг сегодн
 const d5Words = ["здравствуйте", "как дела?", "отлично", "нормально", "извините", "до свидания", "пока", "доброе утро", "добрый вечер", "я не понимаю"].map((s) => `w-${s}`);
 const week1Words = [...d1Words, ...d2Words, ...d3Words, ...d4Words, ...d5Words];
 
-const STRESS_DAY4: CustomQuestion[] = [
+export const STRESS_DAY4: CustomQuestion[] = [
   { prompt: "молоко", ask: "Which syllable is stressed?", options: ["мо́локо", "моло́ко", "молоко́"], answer: "молоко́", say: "молоко́",
     note: "ma-la-KO. Both unstressed О’s sound like “a”." },
   { prompt: "город", ask: "Which syllable is stressed?", options: ["го́род", "горо́д"], answer: "го́род", say: "го́род",
@@ -90,7 +90,7 @@ const STRESS_DAY4: CustomQuestion[] = [
     note: "mask-VA. The unstressed О sounds like “a”." },
 ];
 
-const STRESS_CHECK: CustomQuestion[] = [
+export const STRESS_CHECK: CustomQuestion[] = [
   STRESS_DAY4[0],
   STRESS_DAY4[2],
   STRESS_DAY4[5],
@@ -99,9 +99,9 @@ const STRESS_CHECK: CustomQuestion[] = [
     say: "пожа́луйста", note: "pa-ZHAL-sta. Said much shorter than it is written." },
 ];
 
-const SITUATIONS: CustomQuestion[] = [
+export const SITUATIONS: CustomQuestion[] = [
   { prompt: "You meet an older neighbour in the morning.", ask: "What do you say?", options: ["До́брое у́тро!", "Пока́!", "Приве́т!", "Извини́те!"],
-    answer: "До́брое у́тро!", say: "До́брое у́тро!", note: "Polite, and it fits the time of day. Приве́т is for friends." },
+    answer: "До́брое у́тро!", say: "До́брое у́тро!", note: "Formal, and it fits the time of day. Приве́т is for friends." },
   { prompt: "Your friend leaves the café.", ask: "What do you say?", options: ["Пока́!", "Здра́вствуйте!", "До́брый ве́чер!", "Спаси́бо!"],
     answer: "Пока́!", say: "Пока́!", note: "Пока́ is the friendly goodbye." },
   { prompt: "A shop assistant hands you your change.", ask: "What do you say?", options: ["Спаси́бо!", "Извини́те!", "Пока́!", "Нет!"],
@@ -273,7 +273,7 @@ export const WEEK1_DAYS: Day[] = [
       detail: "здра́вствуйте · приве́т · до свида́ния · пока́",
     },
     steps: [
-      { id: "ty-vy", title: "Ты or вы?", detail: "Polite and friendly Russian", minutes: 3, tier: 10, type: "grammar", items: [],
+      { id: "ty-vy", title: "Ты or вы?", detail: "Formal and informal Russian", minutes: 3, tier: 10, type: "grammar", items: [],
         intro: "Before the first “hello”, one choice every Russian makes without thinking.",
         grammar: {
           body: [
@@ -281,7 +281,7 @@ export const WEEK1_DAYS: Day[] = [
             "Greetings follow the same split. In здра́вствуйте, the first В is silent: ZDRA-stvuy-tye.",
           ],
           table: {
-            head: ["", "Polite (вы)", "Friendly (ты)"],
+            head: ["", "Formal (вы)", "Informal (ты)"],
             rows: [
               ["Hello", "здра́вствуйте", "приве́т"],
               ["Goodbye", "до свида́ния", "пока́"],

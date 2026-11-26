@@ -71,7 +71,7 @@ function meaningQuestion(item: Item, pool: Item[]): Question {
     options,
     answer,
     say: item.ru,
-    note: `${item.ru} · ${item.tr} · ${item.en}`,
+    note: [item.ru, item.tr, item.en].filter(Boolean).join(" · "),
   };
 }
 
@@ -90,7 +90,7 @@ function listenQuestion(item: Item, pool: Item[]): Question {
     options,
     answer,
     say: answer,
-    note: item.kind === "word" ? `${item.ru} · ${item.tr} · ${item.en}` : `${item.example.ru} · ${item.example.en}`,
+    note: item.kind === "word" ? [item.ru, item.tr, item.en].filter(Boolean).join(" · ") : `${item.example.ru} · ${item.example.en}`,
     audioOnly: true,
   };
 }

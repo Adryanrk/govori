@@ -76,7 +76,7 @@ const N = (digits: string, answer: string, options: string[], note = ""): Custom
   note: note || `${digits} = ${answer}`,
 });
 
-const DIGITS_10: CustomQuestion[] = [
+export const DIGITS_10: CustomQuestion[] = [
   N("0", "ноль", ["ноль", "оди́н", "де́вять", "шесть"]),
   N("2", "два", ["два", "три", "де́сять", "оди́н"]),
   N("3", "три", ["три", "два", "пять", "де́сять"]),
@@ -89,7 +89,7 @@ const DIGITS_10: CustomQuestion[] = [
   N("10", "де́сять", ["де́сять", "де́вять", "два", "семь"]),
 ];
 
-const DIGITS_100: CustomQuestion[] = [
+export const DIGITS_100: CustomQuestion[] = [
   N("12", "двена́дцать", ["двена́дцать", "два́дцать", "оди́ннадцать", "трина́дцать"], "12 = двена́дцать: two-on-ten."),
   N("20", "два́дцать", ["два́дцать", "двена́дцать", "три́дцать", "два"], "20 = два́дцать: two tens."),
   N("15", "пятна́дцать", ["пятна́дцать", "пятьдеся́т", "четы́рнадцать", "пять"], "15 = пятна́дцать, 50 = пятьдеся́т."),
@@ -113,7 +113,7 @@ const R = (digits: string, answer: string, num: string, note: string): CustomQue
   note,
 });
 
-const ROUBLES: CustomQuestion[] = [
+export const ROUBLES: CustomQuestion[] = [
   R("1", "оди́н рубль", "оди́н", "1 takes рубль."),
   R("2", "два рубля́", "два", "2, 3 and 4 take рубля́."),
   R("4", "четы́ре рубля́", "четы́ре", "2, 3 and 4 take рубля́."),
@@ -126,7 +126,7 @@ const ROUBLES: CustomQuestion[] = [
   R("100", "сто рубле́й", "сто", "сто takes рубле́й."),
 ];
 
-const KIOSK: CustomQuestion[] = [
+export const KIOSK: CustomQuestion[] = [
   { prompt: "You want to know the price of a newspaper.", ask: "What do you ask?", options: ["Ско́лько сто́ит газе́та?", "Где газе́та?", "Что э́то зна́чит?", "Газе́та до́рого."],
     answer: "Ско́лько сто́ит газе́та?", note: "How much is the newspaper?" },
   { prompt: "The seller asks: Ка́рта и́ли нали́чные? (card or cash?) You want to pay by card.", ask: "What do you answer?", options: ["Ка́рта, пожа́луйста.", "Нали́чные, пожа́луйста.", "Сда́ча, пожа́луйста.", "Чек, пожа́луйста."],

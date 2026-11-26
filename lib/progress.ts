@@ -15,6 +15,7 @@ const KEY = "govori:v1";
 export const BOX_DAYS = [0, 1, 2, 4, 7, 14, 30];
 
 export type ItemStat = { box: number; due: string; right: number; wrong: number };
+export type PracticeResult = { date: string; correct: number; total: number };
 export type CheckResult = { date: string; parts: { name: string; correct: number; total: number }[] };
 
 export type Progress = {
@@ -28,6 +29,8 @@ export type Progress = {
   itemStats: Record<string, ItemStat>;
   /** Week number → latest week-check result. */
   weekChecks: Record<number, CheckResult>;
+  /** Grammar topic slug → latest practice result. */
+  grammar: Record<string, PracticeResult>;
   /** Last change, in ms. Used when merging this browser with your account. */
   updatedAt: number;
 };
@@ -39,6 +42,7 @@ export const EMPTY: Progress = {
   accountPromptDismissed: false,
   itemStats: {},
   weekChecks: {},
+  grammar: {},
   updatedAt: 0,
 };
 
@@ -273,5 +277,19 @@ export function useProgress() {
     [update]
   );
 
-  return { progress, update, markActive, completeDay, recordAnswer, saveCheck };
+  const saveGrammar = useCallback(
+    (slug: string, correct: number, total: number) => {
+      update((p) => {
+        const k = dateKey();
+        return {
+          ...p,
+          grammar: { ...p.grammar, [slug]: { date: k, correct, total } },
+          activeDates: p.activeDates.includes(k) ? p.activeDates : [...p.activeDates, k],
+        };
+      });
+    },
+    [update]
+  );
+
+  return { progress, update, markActive, completeDay, recordAnswer, saveCheck, saveGrammar };
 }

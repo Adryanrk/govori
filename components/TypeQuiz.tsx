@@ -6,7 +6,7 @@ import { speak } from "@/lib/speak";
 import { Icon, Ru } from "./ui";
 
 /** Physical key → the Russian letter in the same place on a Russian (ЙЦУКЕН) keyboard. */
-const POSITION: Record<string, string> = {
+export const POSITION: Record<string, string> = {
   KeyQ: "й", KeyW: "ц", KeyE: "у", KeyR: "к", KeyT: "е", KeyY: "н", KeyU: "г", KeyI: "ш", KeyO: "щ", KeyP: "з",
   BracketLeft: "х", BracketRight: "ъ",
   KeyA: "ф", KeyS: "ы", KeyD: "в", KeyF: "а", KeyG: "п", KeyH: "р", KeyJ: "о", KeyK: "л", KeyL: "д",
@@ -15,7 +15,7 @@ const POSITION: Record<string, string> = {
   Backquote: "ё",
 };
 
-const ROWS = ["йцукенгшщзхъ", "фывапролджэ", "ячсмитьбюё"];
+export const ROWS = ["йцукенгшщзхъ", "фывапролджэ", "ячсмитьбюё"];
 
 /**
  * Type the Russian word for an English prompt. Wrong answers come back at the end.
